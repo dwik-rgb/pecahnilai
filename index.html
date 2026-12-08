@@ -76,7 +76,7 @@
                         1 Siswa
                     </button>
                     <button type="button" id="tabBatchBtn" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition">
-                        Satu Kelas (36 Siswa)
+                        Satu Kelas
                     </button>
                 </div>
 
@@ -404,7 +404,7 @@
                                     <span class="text-emerald-600 dark:text-emerald-400 font-bold">📥</span>
                                     <div>
                                         <div class="font-semibold">Unduh Template Excel (.xlsx)</div>
-                                        <div class="text-[11px] text-slate-400">Format kolom No, Nama Siswa &amp; Nilai</div>
+                                        <div class="text-[11px] text-slate-400">36 baris kosong siap isi (No, Nama &amp; Nilai)</div>
                                     </div>
                                 </button>
                                 <button type="button" id="btnAddStudentRow" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 dark:hover:bg-slate-700/70 text-slate-700 dark:text-slate-200 font-medium flex items-center gap-2.5 transition">
@@ -448,11 +448,11 @@
                                     </button>
                                 </div>
 
-                                <!-- Bagian 4: Reset & Kosongkan -->
+                                <!-- Bagian 4: Buat Baris & Kosongkan -->
                                 <div class="border-t border-slate-100 dark:border-slate-700/70 mt-1 pt-1">
-                                    <button type="button" id="btnFill36Students" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 dark:hover:bg-slate-700/70 text-indigo-600 dark:text-indigo-400 font-semibold flex items-center gap-2.5 transition">
-                                        <span>🔄</span>
-                                        <span>Reset 36 Siswa Bawaan</span>
+                                    <button type="button" id="btnCreate36Rows" class="w-full text-left px-3.5 py-2 hover:bg-slate-50 dark:hover:bg-slate-700/70 text-indigo-600 dark:text-indigo-400 font-semibold flex items-center gap-2.5 transition">
+                                        <span>📋</span>
+                                        <span>Buat 36 Baris Siswa Siap Isi</span>
                                     </button>
                                     <button type="button" id="btnClearStudentList" class="w-full text-left px-3.5 py-2 hover:bg-rose-50 dark:hover:bg-rose-950/50 text-rose-600 dark:text-rose-400 font-semibold flex items-center gap-2.5 transition">
                                         <span>🗑️</span>
@@ -466,7 +466,7 @@
                     <textarea 
                         id="batchInputTextarea" 
                         rows="8" 
-                        placeholder="Contoh:&#10;Ahmad Fauzi	88&#10;Budi Santoso	82&#10;Citra Lestari	91"
+                        placeholder="Tempel data dari Excel (Nama Siswa & Nilai Raport) atau ketik per baris, contoh:&#10;Nama Siswa 1	88&#10;Nama Siswa 2	82"
                         class="w-full p-3 text-xs font-mono bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 leading-relaxed"
                     ></textarea>
 
@@ -496,9 +496,9 @@
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div>
                     <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                        Tabel Rincian Nilai 36 Siswa
+                        Tabel Rincian Nilai Siswa
                         <span id="batchStudentCountBadge" class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400">
-                            36 Siswa
+                            0 Siswa
                         </span>
                     </h3>
                     <p class="text-xs text-slate-500 dark:text-slate-400">
@@ -583,52 +583,10 @@
         ];
 
         /**
-         * Daftar 36 Siswa Bawaan (Siap Pakai)
-         */
-        const DEFAULT_36_STUDENTS = [
-            ['Aditya Pratama', 88],
-            ['Ahmad Fauzi', 84],
-            ['Aisyah Putri', 92],
-            ['Alif Ramadhan', 81],
-            ['Amelia Zahra', 89],
-            ['Andika Saputra', 79],
-            ['Anisa Rahmawati', 91],
-            ['Arif Hidayat', 83],
-            ['Aulia Khairunnisa', 94],
-            ['Bagas Setiawan', 80],
-            ['Bella Safitri', 86],
-            ['Bima Nugraha', 82],
-            ['Citra Lestari', 90],
-            ['Daffa Maulana', 85],
-            ['Desi Ratnasari', 87],
-            ['Dewi Anggraini', 89],
-            ['Dimas Anggara', 78],
-            ['Dina Mariana', 86],
-            ['Eko Prasetyo', 81],
-            ['Elsa Novita', 88],
-            ['Fajar Siddiq', 84],
-            ['Farah Diba', 93],
-            ['Fitri Handayani', 91],
-            ['Galih Permana', 80],
-            ['Gilang Ramadhan', 85],
-            ['Hana Pertiwi', 89],
-            ['Hendra Wijaya', 82],
-            ['Indah Permatasari', 90],
-            ['Irfan Hakim', 83],
-            ['Kartika Sari', 87],
-            ['Kevin Sanjaya', 86],
-            ['Laila Maghfiroh', 95],
-            ['M. Rizky Fadillah', 84],
-            ['Nabila Syakieb', 88],
-            ['Nanda Puspita', 85],
-            ['Yoga Pratama', 83]
-        ];
-
-        /**
-         * State Utama Aplikasi
+         * State Utama Aplikasi (Tanpa Data Asal / Bawaan)
          */
         const state = {
-            viewMode: 'batch',       // Langsung terbuka di mode 'batch' (Satu Kelas - 36 Siswa)
+            viewMode: 'batch',       // Langsung terbuka di mode 'batch' (Satu Kelas)
             targetGrade: 86,         // Nilai Raport target (0 - 100)
             kktp: 75,                // Batas bawah nilai minimal (jika target >= kktp)
             roundingStep: 1,         // 1 (Bulat), 0.1 (1 Desimal), 0.01 (2 Desimal)
@@ -714,7 +672,7 @@
             btnUniformGrades: document.getElementById('btnUniformGrades'),
             btnSortStudentsAZ: document.getElementById('btnSortStudentsAZ'),
             btnClearStudentList: document.getElementById('btnClearStudentList'),
-            btnFill36Students: document.getElementById('btnFill36Students'),
+            btnCreate36Rows: document.getElementById('btnCreate36Rows'),
             batchNaturalVariance: document.getElementById('batchNaturalVariance'),
             btnCopyBatchExcel: document.getElementById('btnCopyBatchExcel'),
             btnExportBatchCsv: document.getElementById('btnExportBatchCsv'),
@@ -729,10 +687,10 @@
         };
 
         /**
-         * Melakukan escape karakter HTML untuk mencegah XSS
+         * Mengamankan karakter khusus HTML untuk mencegah XSS saat merender teks pengguna
          */
         function escapeHtml(str) {
-            return String(str)
+            return String(str ?? '')
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
@@ -741,14 +699,12 @@
         }
 
         /**
-         * Memformat angka nilai sesuai pengaturan pembulatan
+         * Memformat angka nilai raport sesuai pengaturan pembulatan (lokal Indonesia)
          */
         function formatScore(val) {
-            const num = Number(val) || 0;
-            if (state.roundingStep === 1) {
-                return String(Math.round(num));
-            }
-            const decimals = state.roundingStep === 0.1 ? 1 : 2;
+            if (val === null || val === undefined || Number.isNaN(Number(val))) return '—';
+            const num = Number(val);
+            const decimals = state.roundingStep === 1 ? 0 : (state.roundingStep === 0.1 ? 1 : 2);
             return new Intl.NumberFormat('id-ID', {
                 minimumFractionDigits: decimals,
                 maximumFractionDigits: decimals
@@ -756,429 +712,416 @@
         }
 
         /**
-         * Menentukan label dan gaya predikat nilai raport
+         * Menentukan predikat capaian nilai raport berdasarkan skala 0–100 dan KKTP
          */
-        function getGradePredikat(score) {
-            if (score >= 92) {
+        function getGradePredikat(grade) {
+            if (grade >= 92) {
                 return {
                     label: 'Predikat A (Sangat Baik)',
-                    badgeClass: 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'
+                    cls: 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'
                 };
             }
-            if (score >= 83) {
+            if (grade >= 83) {
                 return {
                     label: 'Predikat B (Baik)',
-                    badgeClass: 'bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300'
+                    cls: 'bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300'
                 };
             }
-            if (score >= state.kktp) {
+            if (grade >= state.kktp) {
                 return {
-                    label: 'Predikat C (Tuntas / Cukup)',
-                    badgeClass: 'bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300'
+                    label: 'Predikat C (Cukup)',
+                    cls: 'bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300'
                 };
             }
             return {
                 label: 'Predikat D (Perlu Bimbingan)',
-                badgeClass: 'bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300'
+                cls: 'bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300'
             };
         }
 
         /**
-         * Menampilkan notifikasi toast singkat di pojok kanan bawah
+         * Menampilkan notifikasi toast sementara di pojok kanan bawah
          */
         function showToast(message) {
             if (!els.toastContainer) return;
             const toast = document.createElement('div');
-            toast.className = 'pointer-events-auto px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs font-medium shadow-lg border border-slate-700/80 transition-all duration-200 transform translate-y-0 opacity-100';
-            toast.textContent = message;
+            toast.className = 'pointer-events-auto px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs font-semibold shadow-lg border border-slate-700/70 flex items-center gap-2 transition-all duration-200 opacity-0 translate-y-2';
+            toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span><span>${escapeHtml(message)}</span>`;
             els.toastContainer.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('opacity-0', 'translate-y-2');
+            });
 
             setTimeout(() => {
                 toast.classList.add('opacity-0', 'translate-y-2');
                 setTimeout(() => toast.remove(), 220);
-            }, 2800);
+            }, 2600);
         }
 
         /**
-         * Menyalin teks ke clipboard dengan dukungan penuh iFrame (execCommand)
+         * Menyalin teks ke clipboard dengan dukungan aman di dalam iFrame
          */
-        function copyToClipboard(text, successMsg = 'Teks berhasil disalin') {
+        function copyToClipboard(text, successMsg = 'Berhasil disalin ke clipboard') {
             try {
-                const textarea = document.createElement('textarea');
-                textarea.value = text;
-                textarea.style.position = 'fixed';
-                textarea.style.left = '-9999px';
-                textarea.style.top = '0';
-                document.body.appendChild(textarea);
-                textarea.focus();
-                textarea.select();
-                const ok = document.execCommand('copy');
-                document.body.removeChild(textarea);
+                const tempArea = document.createElement('textarea');
+                tempArea.value = text;
+                tempArea.style.position = 'fixed';
+                tempArea.style.left = '-9999px';
+                document.body.appendChild(tempArea);
+                tempArea.select();
+                const copied = document.execCommand('copy');
+                document.body.removeChild(tempArea);
 
-                if (ok) {
+                if (copied) {
                     showToast(successMsg);
                     return;
                 }
             } catch (err) {
-                // Lanjut ke API clipboard modern jika tersedia
+                // Lanjut ke fallback API clipboard modern
             }
 
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(text)
                     .then(() => showToast(successMsg))
-                    .catch(() => showToast('Gagal menyalin ke clipboard'));
-            } else {
-                showToast('Gagal menyalin ke clipboard');
+                    .catch(() => showToast('Gagal menyalin teks ke clipboard'));
             }
         }
 
         /**
-         * Algoritma Utama: Memecah satu nilai akhir raport menjadi beberapa nilai
-         * komponen secara proporsional dengan batas [KKTP, 100] dan rata-rata tertimbang presisi.
+         * Menerapkan pola sebaran proporsi nilai pada seluruh komponen aktif
          */
-        function solveProportionalGrades(targetGrade, components, kktp = 75, roundingStep = 1, studentSeed = 0, useVariance = false) {
-            const n = components.length;
-            const safeTarget = Math.max(0, Math.min(100, Number(targetGrade) || 0));
-            if (n === 0) {
-                return { scores: [], weightedAvg: safeTarget };
-            }
-
-            const weights = components.map(c => Math.max(0.01, Number(c.weight) || 1));
-            const totalWeight = weights.reduce((acc, w) => acc + w, 0);
-
-            // Hitung rasio efektif tiap komponen (dengan variasi alami opsional per siswa)
-            const effRatios = components.map((c, idx) => {
-                let baseRatio = Math.max(1, Number(c.ratio) || 100);
-                if (useVariance && studentSeed > 0) {
-                    const wave = Math.sin(studentSeed * 12.9898 + (idx + 1) * 78.233) * 43758.5453;
-                    const frac = wave - Math.floor(wave); // 0..1 deterministik
-                    const deltaPct = (frac - 0.5) * 0.08;  // variasi alami +/- 4%
-                    baseRatio = Math.max(50, baseRatio * (1 + deltaPct));
-                }
-                return baseRatio;
-            });
-
-            // Tentukan batas bawah dan atas yang valid
-            const lowerBound = safeTarget >= kktp ? Math.min(kktp, safeTarget) : 0;
-            const upperBound = 100;
-
-            if (safeTarget <= 0) {
-                return { scores: new Array(n).fill(0), weightedAvg: 0 };
-            }
-            if (safeTarget >= 100) {
-                return { scores: new Array(n).fill(100), weightedAvg: 100 };
-            }
-
-            // Selesaikan distribusi proporsional kontinyu dengan batasan [lowerBound, upperBound]
-            const rawScores = new Array(n).fill(safeTarget);
-            const locked = new Array(n).fill(false);
-
-            for (let iter = 0; iter < n + 1; iter++) {
-                let lockedWeightedSum = 0;
-                let freeWeightSum = 0;
-                let freeRatioWeightedSum = 0;
-
-                for (let i = 0; i < n; i++) {
-                    if (locked[i]) {
-                        lockedWeightedSum += weights[i] * rawScores[i];
-                    } else {
-                        freeWeightSum += weights[i];
-                        freeRatioWeightedSum += weights[i] * effRatios[i];
-                    }
-                }
-
-                if (freeWeightSum <= 1e-9) break;
-
-                const remainingWeightedTarget = safeTarget * totalWeight - lockedWeightedSum;
-                let anyClamped = false;
-
-                for (let i = 0; i < n; i++) {
-                    if (locked[i]) continue;
-                    const candidate = freeRatioWeightedSum > 0
-                        ? (remainingWeightedTarget * effRatios[i]) / freeRatioWeightedSum
-                        : (remainingWeightedTarget / freeWeightSum);
-
-                    if (candidate < lowerBound) {
-                        rawScores[i] = lowerBound;
-                        locked[i] = true;
-                        anyClamped = true;
-                    } else if (candidate > upperBound) {
-                        rawScores[i] = upperBound;
-                        locked[i] = true;
-                        anyClamped = true;
-                    } else {
-                        rawScores[i] = candidate;
-                    }
-                }
-
-                if (!anyClamped) break;
-            }
-
-            // Pembulatan bertahap (roundingStep) sambil menjaga rata-rata tertimbang sedekat mungkin
-            const step = roundingStep > 0 ? roundingStep : 1;
-            const decimals = step === 1 ? 0 : (step === 0.1 ? 1 : 2);
-            const clampAndRound = (v) => {
-                const clamped = Math.max(lowerBound, Math.min(upperBound, v));
-                const stepped = Math.round(clamped / step) * step;
-                return Number(Math.max(lowerBound, Math.min(upperBound, stepped)).toFixed(decimals));
-            };
-
-            const roundedScores = rawScores.map(clampAndRound);
-
-            const computeWeightedAvg = (arr) => {
-                const sum = arr.reduce((acc, sc, idx) => acc + sc * weights[idx], 0);
-                return sum / totalWeight;
-            };
-
-            // Penyesuaian greedy agar rata-rata tertimbang setelah pembulatan pas dengan targetGrade
-            for (let stepIter = 0; stepIter < 50; stepIter++) {
-                const currentAvg = computeWeightedAvg(roundedScores);
-                const error = safeTarget - currentAvg;
-                if (Math.abs(error) < 1e-6) break;
-
-                const dir = error > 0 ? 1 : -1;
-                let bestIdx = -1;
-                let bestNewError = Math.abs(error) - 1e-9;
-
-                for (let i = 0; i < n; i++) {
-                    const candidate = Number((roundedScores[i] + dir * step).toFixed(decimals));
-                    if (candidate < lowerBound - 1e-9 || candidate > upperBound + 1e-9) continue;
-
-                    const testAvg = currentAvg + (dir * step * weights[i]) / totalWeight;
-                    const testError = Math.abs(safeTarget - testAvg);
-
-                    if (testError < bestNewError) {
-                        bestNewError = testError;
-                        bestIdx = i;
-                    }
-                }
-
-                if (bestIdx === -1) break;
-                roundedScores[bestIdx] = Number((roundedScores[bestIdx] + dir * step).toFixed(decimals));
-            }
-
-            const finalWeightedAvg = computeWeightedAvg(roundedScores);
-            return {
-                scores: roundedScores,
-                weightedAvg: finalWeightedAvg
-            };
-        }
-
-        /**
-         * Menerapkan pola sebaran nilai ke seluruh komponen
-         */
-        function applyDistributionProfile(profileKey) {
-            const n = state.components.length;
-            if (n === 0) return;
+        function applyDistributionProfile(profile) {
+            const count = state.components.length;
+            if (!count) return;
 
             state.components.forEach((comp, idx) => {
-                const pos = n === 1 ? 0.5 : idx / (n - 1); // 0 .. 1
-                if (profileKey === 'progresif') {
-                    comp.ratio = Math.round(94 + pos * 12); // 94 -> 106
-                } else if (profileKey === 'menurun') {
-                    comp.ratio = Math.round(106 - pos * 12); // 106 -> 94
-                } else if (profileKey === 'fluktuatif') {
-                    const pattern = [104, 96, 102, 97, 105, 98];
-                    comp.ratio = pattern[idx % pattern.length];
-                } else if (profileKey === 'stabil') {
+                const progress = count > 1 ? idx / (count - 1) : 0.5;
+                if (profile === 'progresif') {
+                    comp.ratio = Math.round(95 + progress * 10);
+                } else if (profile === 'menurun') {
+                    comp.ratio = Math.round(105 - progress * 10);
+                } else if (profile === 'fluktuatif') {
+                    const wave = [103, 97, 104, 98, 101, 96, 102];
+                    comp.ratio = wave[idx % wave.length];
+                } else {
                     comp.ratio = 100;
                 }
             });
 
             renderComponentsList();
+            showToast('Pola sebaran nilai diterapkan');
         }
 
         /**
-         * Merender daftar baris komponen penilaian
+         * Algoritma pemecah nilai raport proporsional berbasis rata-rata tertimbang
+         * dengan batasan bawah (KKTP), batasan atas (100), dan optimasi pembulatan presisi
+         */
+        function solveProportionalGrades(targetGrade, components, kktp = 75, roundingStep = 1, studentSeed = 0, useVariance = false) {
+            const n = components.length;
+            if (n === 0) return { scores: [], weightedAvg: 0 };
+
+            const safeTarget = Math.max(0, Math.min(100, Number(targetGrade) || 0));
+            if (safeTarget === 0) return { scores: Array(n).fill(0), weightedAvg: 0 };
+            if (safeTarget === 100) return { scores: Array(n).fill(100), weightedAvg: 100 };
+
+            const weights = components.map(c => Math.max(0.01, Number(c.weight) || 1));
+            const totalWeight = weights.reduce((acc, w) => acc + w, 0);
+
+            // Batas bawah realistis: gunakan KKTP jika nilai raport tuntas (>= KKTP)
+            const minBound = safeTarget >= kktp
+                ? Math.min(Number(kktp) || 0, safeTarget)
+                : Math.max(0, Math.floor(safeTarget - 8));
+            const maxBound = 100;
+
+            // Hitung rasio efektif tiap komponen (dengan variasi alami opsional antar siswa)
+            const effRatios = components.map((c, idx) => {
+                let r = Math.max(10, Number(c.ratio) || 100);
+                if (useVariance && studentSeed > 0 && n > 1) {
+                    const pseudoWave = Math.sin(studentSeed * 17.3 + idx * 31.7);
+                    r = Math.max(10, r + pseudoWave * 3.5);
+                }
+                return r;
+            });
+
+            // Tahap 1: Penyekalaan proporsional dengan pembatasan [minBound, maxBound]
+            const rawScores = new Array(n).fill(safeTarget);
+            const locked = new Array(n).fill(false);
+
+            for (let iter = 0; iter < 25; iter++) {
+                let lockedWeightedSum = 0;
+                let freeWeightedRatioSum = 0;
+
+                for (let i = 0; i < n; i++) {
+                    if (locked[i]) {
+                        lockedWeightedSum += weights[i] * rawScores[i];
+                    } else {
+                        freeWeightedRatioSum += weights[i] * effRatios[i];
+                    }
+                }
+
+                if (freeWeightedRatioSum <= 0) break;
+
+                const remainingWeightedTarget = safeTarget * totalWeight - lockedWeightedSum;
+                const scale = remainingWeightedTarget / freeWeightedRatioSum;
+                let anyNewlyClamped = false;
+
+                for (let i = 0; i < n; i++) {
+                    if (locked[i]) continue;
+                    const candidate = effRatios[i] * scale;
+                    if (candidate < minBound - 1e-7) {
+                        rawScores[i] = minBound;
+                        locked[i] = true;
+                        anyNewlyClamped = true;
+                    } else if (candidate > maxBound + 1e-7) {
+                        rawScores[i] = maxBound;
+                        locked[i] = true;
+                        anyNewlyClamped = true;
+                    } else {
+                        rawScores[i] = candidate;
+                    }
+                }
+
+                if (!anyNewlyClamped) break;
+            }
+
+            // Tahap 2: Pembulatan diskrit sambil menjaga rata-rata tertimbang sepresisi mungkin
+            const step = Number(roundingStep) || 1;
+            const factor = Math.round(1 / step);
+            const minGrid = Math.ceil(minBound * factor - 1e-7);
+            const maxGrid = Math.floor(maxBound * factor + 1e-7);
+
+            const gridScores = rawScores.map(val => {
+                const rounded = Math.round(val * factor);
+                return Math.max(minGrid, Math.min(maxGrid, rounded));
+            });
+
+            const calcWeightedAvg = (gArr) => {
+                let sum = 0;
+                for (let i = 0; i < n; i++) {
+                    sum += weights[i] * (gArr[i] / factor);
+                }
+                return sum / totalWeight;
+            };
+
+            // Sesuaikan ±1 langkah pada komponen paling sesuai agar selisih rata-rata minimum
+            for (let adj = 0; adj < 200; adj++) {
+                const currentAvg = calcWeightedAvg(gridScores);
+                const currentError = safeTarget - currentAvg;
+                if (Math.abs(currentError) < 1e-7) break;
+
+                const dir = currentError > 0 ? 1 : -1;
+                let bestIdx = -1;
+                let bestScoreMetric = Infinity;
+
+                for (let i = 0; i < n; i++) {
+                    const nextGrid = gridScores[i] + dir;
+                    if (nextGrid < minGrid || nextGrid > maxGrid) continue;
+
+                    const nextAvg = currentAvg + (dir * (1 / factor) * weights[i]) / totalWeight;
+                    const newError = Math.abs(safeTarget - nextAvg);
+
+                    if (newError < Math.abs(currentError) - 1e-9) {
+                        const distFromIdeal = Math.abs(nextGrid / factor - rawScores[i]);
+                        const metric = newError * 100 + distFromIdeal;
+                        if (metric < bestScoreMetric) {
+                            bestScoreMetric = metric;
+                            bestIdx = i;
+                        }
+                    }
+                }
+
+                if (bestIdx === -1) break;
+                gridScores[bestIdx] += dir;
+            }
+
+            const finalScores = gridScores.map(g => Number((g / factor).toFixed(2)));
+            const weightedAvg = calcWeightedAvg(gridScores);
+
+            return { scores: finalScores, weightedAvg };
+        }
+
+        /**
+         * Merender daftar komponen nilai raport beserta kontrol bobot dan slider proporsi
          */
         function renderComponentsList() {
             if (!els.componentsListContainer) return;
-            els.componentCountBadge.textContent = String(state.components.length);
 
-            const totalWeight = state.components.reduce((sum, c) => sum + (Number(c.weight) || 0), 0) || 1;
+            if (els.componentCountBadge) {
+                els.componentCountBadge.textContent = String(state.components.length);
+            }
 
-            els.componentsListContainer.innerHTML = state.components.map((comp) => {
-                const pctWeight = Math.round(((Number(comp.weight) || 0) / totalWeight) * 100);
-                const disableDelete = state.components.length <= 1;
+            const { scores } = solveProportionalGrades(
+                state.targetGrade,
+                state.components,
+                state.kktp,
+                state.roundingStep
+            );
 
-                return `
-                    <div class="group bg-slate-50/90 dark:bg-slate-950/80 border border-slate-200/80 dark:border-slate-800 rounded-xl p-3 transition hover:border-indigo-300 dark:hover:border-indigo-700">
-                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
-                            <!-- Nama Komponen -->
-                            <div class="sm:col-span-4 flex items-center gap-2.5">
-                                <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${comp.color};"></span>
-                                <input 
-                                    type="text" 
-                                    data-comp-name="${comp.id}" 
-                                    value="${escapeHtml(comp.name)}" 
-                                    aria-label="Nama Komponen"
-                                    class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                                >
-                            </div>
+            const disableDelete = state.components.length <= 1;
 
-                            <!-- Bobot Penilaian -->
-                            <div class="sm:col-span-2 flex items-center justify-between sm:justify-center gap-1.5">
-                                <span class="text-[11px] font-medium text-slate-400 sm:hidden">Bobot:</span>
-                                <div class="flex items-center gap-1">
-                                    <input 
-                                        type="number" 
-                                        min="1" 
-                                        max="100" 
-                                        step="any" 
-                                        data-comp-weight="${comp.id}" 
-                                        value="${comp.weight}" 
-                                        aria-label="Bobot Komponen"
-                                        class="w-14 text-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg py-1.5 px-1 text-xs font-bold tabular-nums text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                                    >
-                                    <span class="text-[10px] font-medium text-slate-400 tabular-nums w-8 text-right">${pctWeight}%</span>
-                                </div>
-                            </div>
+            els.componentsListContainer.innerHTML = state.components.map((comp, idx) => `
+                <div class="p-3 rounded-xl bg-slate-50/90 dark:bg-slate-950/80 border border-slate-200/80 dark:border-slate-800 transition hover:border-indigo-300 dark:hover:border-indigo-800">
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+                        <!-- Nama Komponen -->
+                        <div class="sm:col-span-4 flex items-center gap-2.5">
+                            <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${comp.color};"></span>
+                            <input
+                                type="text"
+                                data-comp-name="${comp.id}"
+                                value="${escapeHtml(comp.name)}"
+                                aria-label="Nama Komponen"
+                                class="w-full px-2.5 py-1.5 text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            >
+                        </div>
 
-                            <!-- Proporsi / Rasio Capaian -->
-                            <div class="sm:col-span-3 flex items-center gap-2">
-                                <span class="text-[11px] font-medium text-slate-400 sm:hidden shrink-0">Proporsi:</span>
-                                <input 
-                                    type="range" 
-                                    min="80" 
-                                    max="120" 
-                                    step="1" 
-                                    data-comp-ratio="${comp.id}" 
-                                    value="${comp.ratio}" 
-                                    aria-label="Proporsi Komponen"
-                                    class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-lg cursor-pointer"
-                                >
-                                <span data-comp-ratio-label="${comp.id}" class="text-[11px] font-semibold tabular-nums text-slate-500 dark:text-slate-400 w-9 text-right shrink-0">
-                                    ${comp.ratio}%
+                        <!-- Bobot -->
+                        <div class="sm:col-span-2 flex items-center justify-between sm:justify-center gap-2">
+                            <span class="text-[11px] font-medium text-slate-400 sm:hidden">Bobot:</span>
+                            <input
+                                type="number"
+                                min="0.1"
+                                step="any"
+                                data-comp-weight="${comp.id}"
+                                value="${comp.weight}"
+                                aria-label="Bobot ${escapeHtml(comp.name)}"
+                                class="w-16 text-center py-1.5 px-2 text-xs font-bold tabular-nums bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            >
+                        </div>
+
+                        <!-- Slider Rasio Proporsi -->
+                        <div class="sm:col-span-3 flex items-center gap-2">
+                            <span class="text-[11px] font-medium text-slate-400 sm:hidden shrink-0">Proporsi:</span>
+                            <input
+                                type="range"
+                                min="80"
+                                max="120"
+                                step="1"
+                                data-comp-ratio="${comp.id}"
+                                value="${comp.ratio}"
+                                aria-label="Proporsi ${escapeHtml(comp.name)}"
+                                class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-lg cursor-pointer"
+                            >
+                            <span data-comp-ratio-label="${comp.id}" class="text-[11px] font-bold tabular-nums text-slate-500 dark:text-slate-400 w-9 text-right shrink-0">
+                                ${comp.ratio}%
+                            </span>
+                        </div>
+
+                        <!-- Hasil Pecahan & Hapus -->
+                        <div class="sm:col-span-3 flex items-center justify-between sm:justify-end gap-2.5">
+                            <span class="text-[11px] font-medium text-slate-400 sm:hidden">Hasil Nilai:</span>
+                            <div class="flex items-center gap-2">
+                                <span data-comp-score="${comp.id}" class="px-2.5 py-1 rounded-lg text-xs font-extrabold tabular-nums bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-900/60 min-w-[3.25rem] text-center">
+                                    ${formatScore(scores[idx])}
                                 </span>
-                            </div>
-
-                            <!-- Hasil Pecahan & Hapus -->
-                            <div class="sm:col-span-3 flex items-center justify-between sm:justify-end gap-2 pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-200/70 dark:border-slate-800">
-                                <span class="text-[11px] font-medium text-slate-400 sm:hidden">Hasil Nilai:</span>
-                                <div class="flex items-center gap-2">
-                                    <span data-comp-result="${comp.id}" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold tabular-nums">
-                                        86
-                                    </span>
-                                    <button 
-                                        type="button" 
-                                        data-comp-delete="${comp.id}" 
-                                        ${disableDelete ? 'disabled' : ''} 
-                                        title="Hapus Komponen"
-                                        class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/60 disabled:opacity-30 disabled:pointer-events-none transition"
-                                    >
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M3 6h18"></path>
-                                            <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
-                                            <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
-                                        </svg>
-                                    </button>
-                                </div>
+                                <button
+                                    type="button"
+                                    data-comp-delete="${comp.id}"
+                                    ${disableDelete ? 'disabled' : ''}
+                                    title="Hapus Komponen"
+                                    aria-label="Hapus ${escapeHtml(comp.name)}"
+                                    class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/60 disabled:opacity-30 disabled:pointer-events-none transition"
+                                >
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
+                                    </svg>
+                                </button>
                             </div>
                         </div>
                     </div>
-                `;
-            }).join('');
+                </div>
+            `).join('');
 
             updateAllCalculations();
         }
 
         /**
-         * Memperbarui hasil perhitungan pada mode 1 siswa dan menyinkronkan tabel kelas
+         * Memperbarui seluruh kalkulasi nilai, grafik batang mode 1 siswa, serta tabel kelas
          */
         function updateAllCalculations() {
+            const predikat = getGradePredikat(state.targetGrade);
+            if (els.targetPredikatBadge) {
+                els.targetPredikatBadge.textContent = predikat.label;
+                els.targetPredikatBadge.className = `self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold ${predikat.cls}`;
+            }
+
             const { scores, weightedAvg } = solveProportionalGrades(
                 state.targetGrade,
                 state.components,
                 state.kktp,
-                state.roundingStep,
-                0,
-                false
+                state.roundingStep
             );
 
-            // Perbarui label hasil pada tiap baris komponen
+            // Perbarui badge skor tiap komponen pada kartu kiri
             state.components.forEach((comp, idx) => {
-                const resEl = els.componentsListContainer.querySelector(`[data-comp-result="${comp.id}"]`);
-                if (resEl) {
-                    resEl.textContent = formatScore(scores[idx]);
+                const badgeEl = els.componentsListContainer?.querySelector(`[data-comp-score="${comp.id}"]`);
+                if (badgeEl) {
+                    badgeEl.textContent = formatScore(scores[idx]);
                 }
             });
 
-            // Perbarui badge predikat nilai target
-            const pred = getGradePredikat(state.targetGrade);
-            if (els.targetPredikatBadge) {
-                els.targetPredikatBadge.textContent = pred.label;
-                els.targetPredikatBadge.className = `self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold ${pred.badgeClass}`;
-            }
-
-            // Render grafik batang horizontal komponen (Mode 1 Siswa)
+            // Perbarui grafik batang horizontal & ringkasan pada mode 1 siswa
             if (els.componentBarsContainer) {
                 els.componentBarsContainer.innerHTML = state.components.map((comp, idx) => {
-                    const sc = scores[idx] || 0;
-                    const widthPct = Math.max(4, Math.min(100, sc));
+                    const sc = scores[idx] ?? 0;
+                    const widthPct = Math.max(0, Math.min(100, sc));
                     return `
                         <div>
                             <div class="flex items-center justify-between text-xs mb-1">
-                                <span class="font-medium text-slate-700 dark:text-slate-300 truncate pr-2">${escapeHtml(comp.name)}</span>
-                                <span class="font-bold tabular-nums text-slate-900 dark:text-white">${formatScore(sc)}</span>
+                                <span class="font-semibold text-slate-700 dark:text-slate-200 truncate pr-2">${escapeHtml(comp.name)}</span>
+                                <span class="font-extrabold tabular-nums text-slate-900 dark:text-white shrink-0">${formatScore(sc)}</span>
                             </div>
-                            <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                                <div class="h-full rounded-full transition-all duration-300" style="width: ${widthPct}%; background-color: ${comp.color};"></div>
+                            <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                                <div class="h-full rounded-full transition-all duration-200" style="width: ${widthPct}%; background-color: ${comp.color};"></div>
                             </div>
                         </div>
                     `;
                 }).join('');
             }
 
-            // Perbarui kartu ringkasan verifikasi
-            const minScore = scores.length ? Math.min(...scores) : state.targetGrade;
-            const maxScore = scores.length ? Math.max(...scores) : state.targetGrade;
-            const roundedAvg = Math.round(weightedAvg);
-            const roundedTarget = Math.round(state.targetGrade);
-            const isExact = Math.abs(weightedAvg - state.targetGrade) < 0.05;
-            const isRoundMatch = roundedAvg === roundedTarget;
-
-            if (els.sumTargetGrade) els.sumTargetGrade.textContent = formatScore(state.targetGrade);
+            if (els.sumTargetGrade) {
+                els.sumTargetGrade.textContent = formatScore(state.targetGrade);
+            }
             if (els.sumCalculatedAvg) {
                 els.sumCalculatedAvg.textContent = new Intl.NumberFormat('id-ID', {
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2
                 }).format(weightedAvg);
             }
-            if (els.sumMinMax) {
-                els.sumMinMax.textContent = `${formatScore(maxScore)} / ${formatScore(minScore)}`;
+            if (els.sumMinMax && scores.length) {
+                const minVal = Math.min(...scores);
+                const maxVal = Math.max(...scores);
+                els.sumMinMax.textContent = `${formatScore(maxVal)} / ${formatScore(minVal)}`;
             }
+
+            const roundedAvg = Math.round(weightedAvg);
+            const roundedTarget = Math.round(state.targetGrade);
+            const isExactMatch = Math.abs(weightedAvg - state.targetGrade) < 0.05 || roundedAvg === roundedTarget;
+
             if (els.sumRoundingDiff) {
-                if (isExact) {
-                    els.sumRoundingDiff.textContent = '100% Presisi tanpa selisih';
-                    els.sumRoundingDiff.className = 'text-xs font-semibold text-emerald-600 dark:text-emerald-400';
-                } else if (isRoundMatch) {
-                    els.sumRoundingDiff.textContent = 'Pas saat dibulatkan ke raport';
-                    els.sumRoundingDiff.className = 'text-xs font-semibold text-emerald-600 dark:text-emerald-400';
-                } else {
-                    const diffVal = (weightedAvg - state.targetGrade).toFixed(2);
-                    els.sumRoundingDiff.textContent = `Selisih pembulatan ${diffVal > 0 ? '+' + diffVal : diffVal}`;
-                    els.sumRoundingDiff.className = 'text-xs font-semibold text-amber-600 dark:text-amber-400';
-                }
+                els.sumRoundingDiff.textContent = isExactMatch
+                    ? 'Pas saat dibulatkan ke raport'
+                    : `Selisih ${new Intl.NumberFormat('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(weightedAvg - state.targetGrade)}`;
+                els.sumRoundingDiff.className = isExactMatch
+                    ? 'text-xs font-semibold text-emerald-600 dark:text-emerald-400'
+                    : 'text-xs font-semibold text-amber-600 dark:text-amber-400';
             }
 
             if (els.verificationStatusBadge) {
-                if (isRoundMatch) {
-                    els.verificationStatusBadge.textContent = '✓ Akurat';
-                    els.verificationStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400';
-                } else {
-                    els.verificationStatusBadge.textContent = '≈ Mendekati';
-                    els.verificationStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400';
-                }
+                els.verificationStatusBadge.textContent = isExactMatch ? '✓ Akurat' : '≈ Mendekati';
+                els.verificationStatusBadge.className = isExactMatch
+                    ? 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400'
+                    : 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400';
             }
 
-            // Jika mode satu kelas aktif, perbarui tabel massal juga
+            // Sinkronkan tabel rincian kelas jika mode Satu Kelas aktif
             if (state.viewMode === 'batch') {
                 renderBatchTable();
             }
         }
 
         /**
-         * Berpindah antara mode 'single' (1 Siswa) dan 'batch' (Satu Kelas - 36 Siswa)
+         * Berpindah antara mode 'single' (1 Siswa) dan 'batch' (Satu Kelas)
          */
         function switchViewMode(mode) {
             state.viewMode = mode;
@@ -1205,16 +1148,6 @@
         }
 
         /**
-         * Memuat 36 siswa bawaan ke dalam kotak input massal
-         */
-        function loadDefault36Students() {
-            if (!els.batchInputTextarea) return;
-            els.batchInputTextarea.value = DEFAULT_36_STUDENTS
-                .map(([name, grade]) => `${name}\t${grade}`)
-                .join('\n');
-        }
-
-        /**
          * Mem-parsing teks input siswa dan menghitung rincian proporsional masing-masing
          */
         function parseAndComputeBatch() {
@@ -1228,15 +1161,16 @@
                 let grade = NaN;
 
                 if (line.includes('\t')) {
-                    const parts = line.split('\t').map(p => p.trim()).filter(Boolean);
-                    if (parts.length >= 3 && /^\d+$/.test(parts[0])) {
-                        name = parts[1];
-                        grade = parseFloat(parts[parts.length - 1].replace(',', '.'));
-                    } else if (parts.length >= 2) {
-                        name = parts[0];
-                        grade = parseFloat(parts[parts.length - 1].replace(',', '.'));
-                    } else {
-                        name = parts[0];
+                    const parts = line.split('\t').map(p => p.trim());
+                    const nonEmpty = parts.filter(Boolean);
+                    if (nonEmpty.length >= 3 && /^\d+$/.test(nonEmpty[0])) {
+                        name = nonEmpty[1];
+                        grade = parseFloat(nonEmpty[nonEmpty.length - 1].replace(',', '.'));
+                    } else if (nonEmpty.length >= 2) {
+                        name = nonEmpty[0];
+                        grade = parseFloat(nonEmpty[nonEmpty.length - 1].replace(',', '.'));
+                    } else if (nonEmpty.length === 1) {
+                        name = nonEmpty[0];
                     }
                 } else if (line.includes(';') || line.includes('|')) {
                     const parts = line.split(/[;|]/).map(p => p.trim()).filter(Boolean);
@@ -1246,7 +1180,7 @@
                     } else if (parts.length >= 2) {
                         name = parts[0];
                         grade = parseFloat(parts[parts.length - 1].replace(',', '.'));
-                    } else {
+                    } else if (parts.length === 1) {
                         name = parts[0];
                     }
                 } else {
@@ -1260,24 +1194,36 @@
                 }
 
                 if (!name) name = `Siswa ${idx + 1}`;
-                const safeGrade = Number.isNaN(grade) ? 85 : Math.max(0, Math.min(100, grade));
+                const hasGrade = !Number.isNaN(grade);
+                const safeGrade = hasGrade ? Math.max(0, Math.min(100, grade)) : null;
 
-                const solved = solveProportionalGrades(
-                    safeGrade,
-                    state.components,
-                    state.kktp,
-                    state.roundingStep,
-                    idx + 1,
-                    useVariance
-                );
-
-                students.push({
-                    no: idx + 1,
-                    name,
-                    targetGrade: safeGrade,
-                    scores: solved.scores,
-                    weightedAvg: solved.weightedAvg
-                });
+                if (hasGrade) {
+                    const solved = solveProportionalGrades(
+                        safeGrade,
+                        state.components,
+                        state.kktp,
+                        state.roundingStep,
+                        idx + 1,
+                        useVariance
+                    );
+                    students.push({
+                        no: idx + 1,
+                        name,
+                        hasGrade: true,
+                        targetGrade: safeGrade,
+                        scores: solved.scores,
+                        weightedAvg: solved.weightedAvg
+                    });
+                } else {
+                    students.push({
+                        no: idx + 1,
+                        name,
+                        hasGrade: false,
+                        targetGrade: null,
+                        scores: [],
+                        weightedAvg: null
+                    });
+                }
             });
 
             return students;
@@ -1316,8 +1262,21 @@
                 const colSpan = 4 + state.components.length;
                 els.batchTableBody.innerHTML = `
                     <tr>
-                        <td colspan="${colSpan}" class="py-10 px-4 text-center text-xs text-slate-400 dark:text-slate-500">
-                            Daftar siswa masih kosong. Silakan impor file Excel/CSV, tempel data dari Excel, atau pilih <strong>Menu Isi Cepat</strong> di atas.
+                        <td colspan="${colSpan}" class="py-10 px-4 text-center">
+                            <p class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1">
+                                Belum ada data siswa yang dimasukkan
+                            </p>
+                            <p class="text-xs text-slate-400 dark:text-slate-500 mb-4 max-w-md mx-auto">
+                                Mulai dengan mengimpor file Excel/CSV, menempel daftar nama &amp; nilai dari Excel, atau membuat baris kosong untuk diisi langsung.
+                            </p>
+                            <div class="inline-flex flex-wrap items-center justify-center gap-2">
+                                <button type="button" id="btnEmptyStateImport" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition shadow-sm">
+                                    Impor File Excel / CSV
+                                </button>
+                                <button type="button" id="btnEmptyStateCreate36" class="px-3.5 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 text-xs font-semibold transition">
+                                    Buat 36 Baris Kosong
+                                </button>
+                            </div>
                         </td>
                     </tr>
                 `;
@@ -1334,19 +1293,20 @@
                             min="0" 
                             max="100" 
                             step="any" 
+                            placeholder="0–100"
                             data-student-index="${idx}" 
-                            value="${st.targetGrade}" 
+                            value="${st.hasGrade ? st.targetGrade : ''}" 
                             aria-label="Nilai Raport ${escapeHtml(st.name)}"
-                            class="w-16 text-center py-1 px-1.5 rounded-lg bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800 font-extrabold text-indigo-600 dark:text-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            class="w-16 text-center py-1 px-1.5 rounded-lg bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800 font-extrabold text-indigo-600 dark:text-indigo-400 placeholder:font-normal placeholder:text-[11px] placeholder:text-slate-300 dark:placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                         >
                     </td>
-                    ${st.scores.map((sc, cIdx) => `
-                        <td data-row-score="${idx}-${cIdx}" class="py-2.5 px-3 text-center font-semibold text-slate-700 dark:text-slate-300">
-                            ${formatScore(sc)}
+                    ${state.components.map((_, cIdx) => `
+                        <td data-row-score="${idx}-${cIdx}" class="py-2.5 px-3 text-center font-semibold ${st.hasGrade ? 'text-slate-700 dark:text-slate-300' : 'text-slate-300 dark:text-slate-600'}">
+                            ${st.hasGrade ? formatScore(st.scores[cIdx]) : '—'}
                         </td>
                     `).join('')}
-                    <td data-row-avg="${idx}" class="py-2.5 px-3 text-center font-bold text-emerald-600 dark:text-emerald-400">
-                        ${new Intl.NumberFormat('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(st.weightedAvg)}
+                    <td data-row-avg="${idx}" class="py-2.5 px-3 text-center font-bold ${st.hasGrade ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-300 dark:text-slate-600'}">
+                        ${st.hasGrade ? new Intl.NumberFormat('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(st.weightedAvg) : '—'}
                     </td>
                 </tr>
             `).join('');
@@ -1355,7 +1315,7 @@
         /**
          * Memperbarui nilai 1 siswa saat diedit langsung pada kolom tabel tanpa menghilangkan fokus input
          */
-        function updateStudentGradeFromTable(idx, newGrade) {
+        function updateStudentGradeFromTable(idx, rawValue) {
             const lines = els.batchInputTextarea.value.split(/\r?\n/);
             let validIndex = 0;
 
@@ -1366,6 +1326,29 @@
                 if (validIndex === idx) {
                     const students = parseAndComputeBatch();
                     const studentName = students[idx] ? students[idx].name : `Siswa ${idx + 1}`;
+                    const trimmedVal = String(rawValue).trim();
+
+                    if (trimmedVal === '') {
+                        lines[i] = studentName;
+                        els.batchInputTextarea.value = lines.join('\n');
+
+                        state.components.forEach((_, cIdx) => {
+                            const cell = els.batchTableBody.querySelector(`[data-row-score="${idx}-${cIdx}"]`);
+                            if (cell) {
+                                cell.textContent = '—';
+                                cell.className = 'py-2.5 px-3 text-center font-semibold text-slate-300 dark:text-slate-600';
+                            }
+                        });
+
+                        const avgCell = els.batchTableBody.querySelector(`[data-row-avg="${idx}"]`);
+                        if (avgCell) {
+                            avgCell.textContent = '—';
+                            avgCell.className = 'py-2.5 px-3 text-center font-bold text-slate-300 dark:text-slate-600';
+                        }
+                        return;
+                    }
+
+                    const newGrade = Math.max(0, Math.min(100, parseFloat(trimmedVal) || 0));
                     lines[i] = `${studentName}\t${newGrade}`;
                     els.batchInputTextarea.value = lines.join('\n');
 
@@ -1381,7 +1364,10 @@
 
                     solved.scores.forEach((sc, cIdx) => {
                         const cell = els.batchTableBody.querySelector(`[data-row-score="${idx}-${cIdx}"]`);
-                        if (cell) cell.textContent = formatScore(sc);
+                        if (cell) {
+                            cell.textContent = formatScore(sc);
+                            cell.className = 'py-2.5 px-3 text-center font-semibold text-slate-700 dark:text-slate-300';
+                        }
                     });
 
                     const avgCell = els.batchTableBody.querySelector(`[data-row-avg="${idx}"]`);
@@ -1390,11 +1376,35 @@
                             minimumFractionDigits: 1,
                             maximumFractionDigits: 1
                         }).format(solved.weightedAvg);
+                        avgCell.className = 'py-2.5 px-3 text-center font-bold text-emerald-600 dark:text-emerald-400';
                     }
                     return;
                 }
                 validIndex++;
             }
+        }
+
+        /**
+         * Membuat daftar N baris siswa kosong siap isi (tanpa data nama/nilai asal)
+         */
+        function generateEmptyStudentRows(count = 36) {
+            const existing = parseAndComputeBatch();
+            const resultLines = [];
+
+            for (let i = 0; i < count; i++) {
+                if (existing[i]) {
+                    resultLines.push(
+                        existing[i].hasGrade
+                            ? `${existing[i].name}\t${existing[i].targetGrade}`
+                            : existing[i].name
+                    );
+                } else {
+                    resultLines.push(`Siswa ${i + 1}`);
+                }
+            }
+
+            els.batchInputTextarea.value = resultLines.join('\n');
+            renderBatchTable();
         }
 
         // =========================================================================
@@ -1673,23 +1683,27 @@
                     }
 
                     const importedLines = [];
-                    let defaultGradeAssigned = false;
+                    let missingGradeCount = 0;
 
                     dataRows.forEach((r, idx) => {
                         const studentName = nameColIdx !== -1
                             ? String(r[nameColIdx] ?? '').trim() || `Siswa ${idx + 1}`
                             : `Siswa ${idx + 1}`;
 
-                        let gradeVal = 85;
+                        let hasValidGrade = false;
+                        let gradeVal = null;
                         if (gradeColIdx !== -1) {
-                            const parsed = parseFloat(String(r[gradeColIdx] ?? '').trim().replace(',', '.'));
-                            gradeVal = !Number.isNaN(parsed) ? Math.max(0, Math.min(100, parsed)) : 85;
-                        } else {
-                            defaultGradeAssigned = true;
+                            const rawCell = String(r[gradeColIdx] ?? '').trim().replace(',', '.');
+                            const parsed = parseFloat(rawCell);
+                            if (rawCell !== '' && !Number.isNaN(parsed)) {
+                                hasValidGrade = true;
+                                gradeVal = Math.max(0, Math.min(100, parsed));
+                            }
                         }
 
+                        if (!hasValidGrade) missingGradeCount++;
                         if (nameColIdx === -1 && gradeColIdx === -1) return;
-                        importedLines.push(`${studentName}\t${gradeVal}`);
+                        importedLines.push(hasValidGrade ? `${studentName}\t${gradeVal}` : studentName);
                     });
 
                     if (!importedLines.length) {
@@ -1700,8 +1714,8 @@
                     els.batchInputTextarea.value = importedLines.join('\n');
                     renderBatchTable();
 
-                    if (defaultGradeAssigned) {
-                        showToast(`${importedLines.length} nama siswa diimpor (nilai awal diset 85)`);
+                    if (missingGradeCount === importedLines.length) {
+                        showToast(`${importedLines.length} nama siswa diimpor (silakan isi kolom Nilai Raport)`);
                     } else {
                         showToast(`Berhasil mengimpor ${importedLines.length} data siswa dari "${file.name}"`);
                     }
@@ -1732,7 +1746,7 @@
             showToast('Tekan Ctrl+V (atau Cmd+V) pada kotak teks untuk menempel dari Excel');
         });
 
-        // Unduh Template Excel (.xlsx) Siap Isi
+        // Unduh Template Excel (.xlsx) Kosong 36 Baris Siap Isi
         els.btnDownloadImportTemplate.addEventListener('click', () => {
             closeQuickFillMenu();
             try {
@@ -1740,16 +1754,17 @@
                     showToast('Pustaka Excel tidak tersedia');
                     return;
                 }
+                const emptyRows = Array.from({ length: 36 }, (_, idx) => [idx + 1, '', '']);
                 const templateRows = [
                     ['No', 'Nama Siswa', 'Nilai Raport'],
-                    ...DEFAULT_36_STUDENTS.map(([name, grade], idx) => [idx + 1, name, grade])
+                    ...emptyRows
                 ];
                 const ws = XLSX.utils.aoa_to_sheet(templateRows);
                 ws['!cols'] = [{ wch: 6 }, { wch: 28 }, { wch: 15 }];
                 const wb = XLSX.utils.book_new();
                 XLSX.utils.book_append_sheet(wb, ws, 'Template Impor Nilai');
-                XLSX.writeFile(wb, 'template-impor-nilai-raport.xlsx');
-                showToast('Template Excel (.xlsx) berhasil diunduh');
+                XLSX.writeFile(wb, 'template-kosong-36-siswa.xlsx');
+                showToast('Template Excel kosong (36 baris) berhasil diunduh');
             } catch (err) {
                 showToast('Gagal membuat file template Excel');
             }
@@ -1761,10 +1776,10 @@
             const currentStudents = parseAndComputeBatch();
             const nextNo = currentStudents.length + 1;
             const prefix = els.batchInputTextarea.value.trim() ? els.batchInputTextarea.value.trim() + '\n' : '';
-            els.batchInputTextarea.value = `${prefix}Siswa ${nextNo}\t85`;
+            els.batchInputTextarea.value = `${prefix}Siswa ${nextNo}`;
             els.batchInputTextarea.scrollTop = els.batchInputTextarea.scrollHeight;
             renderBatchTable();
-            showToast(`Siswa ${nextNo} ditambahkan`);
+            showToast(`Baris Siswa ${nextNo} ditambahkan`);
         });
 
         // Atur Jumlah Siswa Otomatis (20 / 28 / 32 / 36 / 40)
@@ -1772,35 +1787,21 @@
             btn.addEventListener('click', () => {
                 closeQuickFillMenu();
                 const targetCount = parseInt(btn.dataset.studentCount, 10) || 36;
-                const existing = parseAndComputeBatch();
-                const resultLines = [];
-
-                for (let i = 0; i < targetCount; i++) {
-                    if (existing[i]) {
-                        resultLines.push(`${existing[i].name}\t${existing[i].targetGrade}`);
-                    } else if (DEFAULT_36_STUDENTS[i]) {
-                        resultLines.push(`${DEFAULT_36_STUDENTS[i][0]}\t${DEFAULT_36_STUDENTS[i][1]}`);
-                    } else {
-                        resultLines.push(`Siswa ${i + 1}\t85`);
-                    }
-                }
-
-                els.batchInputTextarea.value = resultLines.join('\n');
-                renderBatchTable();
-                showToast(`Jumlah daftar diatur menjadi ${targetCount} siswa`);
+                generateEmptyStudentRows(targetCount);
+                showToast(`Daftar diatur menjadi ${targetCount} baris siswa`);
             });
         });
 
-        // Acak Nilai Realistis (KKTP s.d. 96) dengan mempertahankan nama siswa
+        // Acak Nilai Realistis (KKTP s.d. 96) untuk daftar yang ada
         els.btnRandomizeGrades.addEventListener('click', () => {
             closeQuickFillMenu();
-            const existing = parseAndComputeBatch();
-            if (!existing.length) {
-                loadDefault36Students();
+            let currentList = parseAndComputeBatch();
+            if (!currentList.length) {
+                generateEmptyStudentRows(36);
+                currentList = parseAndComputeBatch();
             }
             const minScore = Math.max(Math.round(state.kktp) + 2, 76);
             const maxScore = 96;
-            const currentList = parseAndComputeBatch();
 
             els.batchInputTextarea.value = currentList.map(st => {
                 const randGrade = Math.floor(Math.random() * (maxScore - minScore + 1)) + minScore;
@@ -1808,7 +1809,7 @@
             }).join('\n');
 
             renderBatchTable();
-            showToast(`Nilai acak realistis (${minScore}–${maxScore}) berhasil diterapkan`);
+            showToast(`Nilai acak (${minScore}–${maxScore}) berhasil diisi`);
         });
 
         // Set Semua Nilai Seragam (85)
@@ -1830,7 +1831,9 @@
             const currentList = parseAndComputeBatch();
             if (!currentList.length) return;
             currentList.sort((a, b) => a.name.localeCompare(b.name, 'id', { sensitivity: 'base' }));
-            els.batchInputTextarea.value = currentList.map(st => `${st.name}\t${st.targetGrade}`).join('\n');
+            els.batchInputTextarea.value = currentList
+                .map(st => (st.hasGrade ? `${st.name}\t${st.targetGrade}` : st.name))
+                .join('\n');
             renderBatchTable();
             showToast('Daftar siswa diurutkan sesuai abjad (A–Z)');
         });
@@ -1844,21 +1847,31 @@
             showToast('Daftar siswa dikosongkan');
         });
 
-        // Reset 36 Siswa Bawaan
-        els.btnFill36Students.addEventListener('click', () => {
+        // Buat 36 Baris Siswa Siap Isi
+        els.btnCreate36Rows.addEventListener('click', () => {
             closeQuickFillMenu();
-            loadDefault36Students();
-            renderBatchTable();
-            showToast('Daftar 36 siswa bawaan dimuat ulang');
+            generateEmptyStudentRows(36);
+            showToast('36 baris siswa kosong siap diisi');
         });
 
-        // Edit nilai siswa langsung dari tabel rincian
+        // Tombol aksi pada tampilan tabel kosong & edit nilai langsung di tabel
+        els.batchTableBody.addEventListener('click', (e) => {
+            if (e.target.closest('#btnEmptyStateImport')) {
+                els.importFileInput.value = '';
+                els.importFileInput.click();
+                return;
+            }
+            if (e.target.closest('#btnEmptyStateCreate36')) {
+                generateEmptyStudentRows(36);
+                showToast('36 baris siswa kosong siap diisi');
+            }
+        });
+
         els.batchTableBody.addEventListener('input', (e) => {
             const input = e.target.closest('[data-student-index]');
             if (!input) return;
             const idx = Number(input.dataset.studentIndex);
-            const val = Math.max(0, Math.min(100, parseFloat(input.value) || 0));
-            updateStudentGradeFromTable(idx, val);
+            updateStudentGradeFromTable(idx, input.value);
         });
 
         // Salin Semua Hasil Kelas ke Excel (Tab-Separated)
@@ -1872,9 +1885,9 @@
             const rows = students.map(st => [
                 st.no,
                 st.name,
-                formatScore(st.targetGrade),
-                ...st.scores.map(sc => formatScore(sc)),
-                new Intl.NumberFormat('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(st.weightedAvg)
+                st.hasGrade ? formatScore(st.targetGrade) : '',
+                ...(st.hasGrade ? st.scores.map(sc => formatScore(sc)) : state.components.map(() => '')),
+                st.hasGrade ? new Intl.NumberFormat('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(st.weightedAvg) : ''
             ].join('\t'));
 
             copyToClipboard([header, ...rows].join('\n'), `${students.length} baris nilai siap tempel ke Excel`);
@@ -1905,9 +1918,9 @@
                         ...students.map(st => [
                             st.no,
                             st.name,
-                            Number(st.targetGrade),
-                            ...st.scores.map(sc => Number(sc)),
-                            Math.round(st.weightedAvg * 100) / 100
+                            st.hasGrade ? Number(st.targetGrade) : '',
+                            ...(st.hasGrade ? st.scores.map(sc => Number(sc)) : state.components.map(() => '')),
+                            st.hasGrade ? Math.round(st.weightedAvg * 100) / 100 : ''
                         ])
                     ];
 
@@ -1932,9 +1945,9 @@
                     const csvRows = students.map(st => [
                         st.no,
                         `"${st.name.replace(/"/g, '""')}"`,
-                        formatScore(st.targetGrade),
-                        ...st.scores.map(sc => formatScore(sc)),
-                        new Intl.NumberFormat('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 2 }).format(st.weightedAvg)
+                        st.hasGrade ? formatScore(st.targetGrade) : '',
+                        ...(st.hasGrade ? st.scores.map(sc => formatScore(sc)) : state.components.map(() => '')),
+                        st.hasGrade ? new Intl.NumberFormat('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 2 }).format(st.weightedAvg) : ''
                     ].join(';'));
 
                     const blob = new Blob(['\uFEFF' + [csvHeader, ...csvRows].join('\n')], { type: 'text/csv;charset=utf-8;' });
@@ -1968,9 +1981,9 @@
                     tableHtml += `<tr>
                         <td class="num">${st.no}</td>
                         <td>${escapeHtml(st.name)}</td>
-                        <td class="raport">${formatScore(st.targetGrade)}</td>
-                        ${st.scores.map(sc => `<td class="num">${formatScore(sc)}</td>`).join('')}
-                        <td class="num">${new Intl.NumberFormat('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(st.weightedAvg)}</td>
+                        <td class="raport">${st.hasGrade ? formatScore(st.targetGrade) : ''}</td>
+                        ${(st.hasGrade ? st.scores.map(sc => `<td class="num">${formatScore(sc)}</td>`) : state.components.map(() => `<td class="num"></td>`)).join('')}
+                        <td class="num">${st.hasGrade ? new Intl.NumberFormat('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(st.weightedAvg) : ''}</td>
                     </tr>`;
                 });
                 tableHtml += `</tbody></table></body></html>`;
@@ -2068,8 +2081,8 @@
             }
         })();
 
-        // Muat 36 siswa langsung & render awal
-        loadDefault36Students();
+        // Mulai dalam kondisi bersih tanpa data siswa bawaan
+        els.batchInputTextarea.value = '';
         renderComponentsList();
         switchViewMode(state.viewMode);
     </script>
